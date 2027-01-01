@@ -1,9 +1,9 @@
 app-id: me.mitya57.ReText
 runtime: org.kde.Platform
-runtime-version: '6.10'
+runtime-version: '6.11'
 sdk: org.kde.Sdk
 base: com.riverbankcomputing.PyQt.BaseApp
-base-version: '6.10'
+base-version: '6.11'
 command: retext
 rename-icon: retext
 cleanup-commands:
@@ -18,14 +18,14 @@ finish-args:
   - --env=QTWEBENGINEPROCESS_PATH=/app/bin/QtWebEngineProcess
 
 modules:
-  # generated with flatpak-pip-generator
-  - python3-Markdown.json
-  - python3-docutils.json
-  - python3-Markups.json
-  - python3-pyenchant.json
+
+  - python3-requirements.yaml
 
   - name: retext
     buildsystem: simple
+    build-commands:
+      - python3 setup.py install --prefix=/app --root=/
+      - cp -r ReText/icons/*.svg /app/share/icons/hicolor/scalable/apps/
     sources:
       - type: git
         url: https://github.com/retext-project/retext.git
@@ -34,6 +34,3 @@ modules:
         x-checker-data:
           type: git
           tag-pattern: ^([\d.]+)$
-    build-commands:
-      - python3 setup.py install --prefix=${FLATPAK_DEST} --root=/
-      - cp -r ReText/icons/*.svg ${FLATPAK_DEST}/share/icons/hicolor/scalable/apps/

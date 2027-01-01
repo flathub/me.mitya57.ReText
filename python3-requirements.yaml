@@ -1,0 +1,32 @@
+# Generated with flatpak-pip-generator --yaml -r requirements.txt --runtime=org.kde.Sdk//6.11
+name: python3-requirements
+buildsystem: simple
+build-commands: []
+modules:
+  - name: python3-docutils
+    buildsystem: simple
+    build-commands:
+      - pip3 install --verbose --exists-action=i --no-index --find-links="file://${PWD}"
+        --prefix=${FLATPAK_DEST} "docutils" --no-build-isolation
+    sources:
+      - type: file
+        url: https://files.pythonhosted.org/packages/47/c2/147f3302953496a8cd6e4ae53f51b8d1633e684f3bf2f298507a7e9cf5eb/docutils-0.23.2-py3-none-any.whl
+        sha256: 6a1fd7a2f948c0f79c004e7667a1e33a7bd201c3eacdcdede797bf5d5ac23d57
+  - name: python3-markups
+    buildsystem: simple
+    build-commands:
+      - pip3 install --verbose --exists-action=i --no-index --find-links="file://${PWD}"
+        --prefix=${FLATPAK_DEST} "markups" --no-build-isolation
+    sources:
+      - type: file
+        url: https://files.pythonhosted.org/packages/de/47/061b7489db19ba48de5913c1896b525d6d00ed358e9b504a1a9af95a3485/markups-4.1.1-py3-none-any.whl
+        sha256: e52f3a4fd1a0dfd24e2ff71afd29134b0fc0534f393e9581f0881575ee0339ba
+  - name: python3-pyenchant
+    buildsystem: simple
+    build-commands:
+      - pip3 install --verbose --exists-action=i --no-index --find-links="file://${PWD}"
+        --prefix=${FLATPAK_DEST} "pyenchant" --no-build-isolation
+    sources:
+      - type: file
+        url: https://files.pythonhosted.org/packages/38/b0/35926bad6885fb7bc24aa7e1b45e6d86540c6c57ee4abc4fed1ef58d4ec0/pyenchant-3.3.0-py3-none-any.whl
+        sha256: 3da00b1d01314d85aac733bb997415d7a3e875666dc81735ddcf320aa36b7a70
